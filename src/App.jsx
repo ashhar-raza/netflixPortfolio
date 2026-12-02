@@ -23,12 +23,16 @@ export default function App() {
 
   useEffect(() => {
     if (sessionStorage.getItem('portfolio_visit_sent')) return;
-    sessionStorage.setItem('portfolio_visit_sent', '1');
-    fetch('/api/visit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ path: window.location.pathname }),
-    }).catch(() => {});
+    const openedAt = Date.now();
+    const timer = setTimeout(() => {
+      sessionStorage.setItem('portfolio_visit_sent', '1');
+      fetch('/api/visit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path: window.location.pathname, stayedMs: Date.now() - openedAt }),
+      }).catch(() => {});
+    }, 10_000);
+    return () => clearTimeout(timer);
   }, []);
 
   const handleIntroComplete = () => {

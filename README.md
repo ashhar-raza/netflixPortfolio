@@ -4,7 +4,7 @@
 
 Use Node 22.12+ and run `npm ci`. Copy `.env.example` to `.env`, fill in `GROQ_API_KEY`, then run `npm run dev`. Open the localhost URL printed by Vite. The robot button appears after the intro on every profile. Restart Vite after changing the environment. Never use a `VITE_` prefix for a secret.
 
-Keep `SEND_EMAIL=false` in development. Set it to `true` in production to email `ashhar.coder@gmail.com` when someone opens the site, including their IP address and approximate location. That flag does not control Groq alerts: a Groq 429 still emails the same address when `RESEND_API_KEY` or `SMTP_HOST`, `SMTP_USER`, and `SMTP_PASS` are set. Gmail needs an app password in `SMTP_PASS`. The same open does not send another visit email for 30 minutes.
+Keep `SEND_EMAIL=false` in development. Set it to `true` in production to email `NOTIFY_EMAIL` from `ashhar.coder@gmail.com` after a visitor stays for 10 seconds, including their IP address and approximate location. A Groq 429 also emails `NOTIFY_EMAIL` when `RESEND_API_KEY` or `SMTP_HOST`, `SMTP_USER`, and `SMTP_PASS` are set. Gmail needs an app password in `SMTP_PASS`. The same open does not send another visit email for 30 minutes.
 
 ## Deploy
 

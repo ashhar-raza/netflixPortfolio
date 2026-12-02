@@ -1,4 +1,4 @@
-import { sendOwnerEmail, visitsEnabled } from './mail.js';
+import { OWNER_EMAIL, VISIT_EMAIL, sendOwnerEmail, visitsEnabled } from './mail.js';
 import { clientIp } from './chat.js';
 
 const PRIVATE_IP = /^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[0-1])\.|::1|0:0:0:0:0:0:0:1|localhost)/i;
@@ -39,6 +39,7 @@ export function createVisitHandler(env, request = fetch, notify = sendOwnerEmail
     const ip = clientIp(req, env);
     if ((seen.get(ip) || 0) > Date.now()) return send(200, { ok: true });
     const body = await readJson(req);
+    if (Number(body.stayedMs) < 10_000) return send(200, { ok: true });
     const path = typeof body.path === 'string' ? body.path.slice(0, 200) : '/';
     let location = 'Unknown';
     if (ip && !PRIVATE_IP.test(ip)) {
@@ -52,8 +53,10 @@ export function createVisitHandler(env, request = fetch, notify = sendOwnerEmail
     }
     try {
       await notify(env, {
+        to: env.NOTIFY_EMAIL || VISIT_EMAIL,
+        from: env.EMAIL_FROM || OWNER_EMAIL,
         subject: 'Someone opened your portfolio',
-        text: `Someone opened the portfolio.\n\nTime: ${new Date().toISOString()}\nIP: ${ip}\nLocation: ${location}\nPath: ${path}\nUser agent: ${String(req.headers['user-agent'] || 'unknown').slice(0, 300)}`,
+        text: `Someone stayed on the portfolio for at least 10 seconds.\n\nTime: ${new Date().toISOString()}\nIP: ${ip}\nLocation: ${location}\nPath: ${path}\nUser agent: ${String(req.headers['user-agent'] || 'unknown').slice(0, 300)}`,
       });
       seen.set(ip, Date.now() + 30 * 60 * 1000);
     } catch (err) {
