@@ -11,7 +11,7 @@ export const skills = {
     items: [
       "SQL", "JPA", "Hibernate",
       "MySQL", "PostgreSQL", "MongoDB", "Redis",
-      "Oracle SQL",
+      "Oracle SQL", "ClickHouse",
     ],
   },
   messaging: {

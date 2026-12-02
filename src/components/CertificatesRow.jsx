@@ -29,7 +29,7 @@ export default function CertificatesRow({ title = 'CERTIFICATIONS' }) {
             <img src={cert.image} alt={cert.title} loading="lazy" />
             <div className="cert-card__body">
               <div className="cert-card__title">{cert.title}</div>
-              <div className="cert-card__issuer">{cert.issuer}</div>
+              <div className="cert-card__issuer">{[cert.issuer, cert.date].filter(Boolean).join(' · ')}</div>
             </div>
           </div>
         ))}

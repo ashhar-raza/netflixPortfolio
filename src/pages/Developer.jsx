@@ -45,7 +45,7 @@ export default function Developer() {
             <span style={{ color: 'var(--accent)', fontWeight: 900 }}>Architect</span>
           </h1>
           <div className="hero__title anim-fade-up anim-delay-2">
-            Ashhar Raza · Backend Engineer
+            Ashhar Raza · {personalInfo.title} at NeuroDrift
           </div>
           {/* Tech flow */}
           <div className="anim-fade-up anim-delay-3" style={{

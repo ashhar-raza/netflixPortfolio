@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import ARIntro from './components/ARIntro';
+import ChatBot from './components/ChatBot';
 import ProfileSelection from './pages/ProfileSelection';
 import Recruiter from './pages/Recruiter';
 import Developer from './pages/Developer';
@@ -20,6 +21,16 @@ export default function App() {
     }
   }, [showIntro]);
 
+  useEffect(() => {
+    if (sessionStorage.getItem('portfolio_visit_sent')) return;
+    sessionStorage.setItem('portfolio_visit_sent', '1');
+    fetch('/api/visit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ path: window.location.pathname }),
+    }).catch(() => {});
+  }, []);
+
   const handleIntroComplete = () => {
     setShowIntro(false);
   };
@@ -36,6 +47,7 @@ export default function App() {
           <Route path="/adventurer" element={<Adventurer />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        {!showIntro && <ChatBot />}
       </BrowserRouter>
       <Analytics />
     </>

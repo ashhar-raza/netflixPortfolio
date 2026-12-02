@@ -1,21 +1,15 @@
 export const experience = [
   {
-    company: "Finvu",
-    role: "Software Engineer",
-    location: "Pune, India",
-    start: "August 2026",
+    company: "NeuroDrift",
+    role: "Full-Stack Engineer",
+    location: "Remote",
+    start: "November 2026",
     end: "Present",
-    description:
-      "Software Engineer at Finvu, a fintech company operating in the Account Aggregator (AA) ecosystem — building production-grade backend systems, admin tooling, and real-time APIs.",
-    technologies: [
-      "Java", "Spring Boot", "REST APIs", "WebSockets",
-      "RBAC", "Account Aggregator", "Fintech",
-    ],
+    description: "Building supervision and analytics tools for AI agents that answer customer calls and resolve issues.",
+    technologies: ["ClickHouse", "Call Analytics", "AI Voice Agents"],
     achievements: [
-      "Resolved and optimized production issues across Account Aggregator (AA) APIs, performing root-cause analysis and implementing reliable fixes for critical API workflows.",
-      "Designed and developed a full-stack Admin Panel with frontend and backend components for managing Financial Information Providers (FIPs) and Financial Information Users (FIUs).",
-      "Implemented Role-Based Access Control (RBAC) with controlled permissions for viewing, updating, and deleting FIP/FIU data, along with comprehensive input and business-rule validations to maintain data integrity.",
-      "Developed an alternate mobile-number linking feature with strict one-to-one number association rules and WebSocket-based API functionality, enabling users to link an alternate number when their primary number has no associated account.",
+      "Building a live supervisor view so a supervisor can listen to an AI agent’s customer call and join the conversation when the caller needs help.",
+      "Developing ClickHouse-backed call analytics that let supervisors review KPIs alongside the artifacts from individual calls.",
     ],
   },
   {

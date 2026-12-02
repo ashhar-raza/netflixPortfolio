@@ -1,10 +1,12 @@
 // ─── PERSONAL INFO ────────────────────────────────────────────────────────────
+import { certifications } from './certifications.js';
+
 export const personalInfo = {
   name: "Ashhar Ahmad Raza",
   shortName: "Ashhar Raza",
-  title: "Software Engineer",
-  headline: "Building Scalable Backend & Full-Stack Systems with Java, Spring Boot, Microservices, Node.js and AI.",
-  location: "Pune, India",
+  title: "Full-Stack Engineer",
+  headline: "Building reliable full-stack systems, fintech infrastructure, analytics products, and AI agent experiences.",
+  location: "Remote · India",
   experience: "3+ Years",
   email: "razaashhar2002@gmail.com",
   phone: "+91-7277862662",
@@ -22,5 +24,5 @@ export const stats = [
   { value: "500+", label: "DSA Problems" },
   { value: "8.0", label: "Engineering CGPA" },
   { value: "0", label: "Backlogs" },
-  { value: "8", label: "Scaler Certifications" },
+  { value: String(certifications.length), label: "Certifications" },
 ];

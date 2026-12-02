@@ -50,10 +50,9 @@ export const timeline = [
   {
     year: "2026",
     events: [
-      { label: "What's Next?", detail: "The next episode is still being written...", type: "next" },
-      { label: "Account Aggregator APIs", detail: "Production-grade AA ecosystem engineering", type: "work" },
-      { label: "Full-Stack Admin Panel", detail: "RBAC, FIP/FIU management, WebSocket APIs", type: "project" },
-      { label: "Joined Finvu", detail: "Software Engineer · Fintech / Account Aggregator · Pune, India", type: "work" },
+      { label: "Joined NeuroDrift", detail: "Remote Full-Stack Engineer · AI call supervision and ClickHouse analytics", type: "work" },
+      { label: "Voice AI Supervision", detail: "Live operator guidance, call artifacts, and performance analytics", type: "project" },
+      { label: "Advanced System Design", detail: "Applied distributed systems, concurrency, and API design to enterprise projects", type: "skill" },
     ],
   },
 ];

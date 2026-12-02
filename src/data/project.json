@@ -1,0 +1,282 @@
+{
+  "schema_version": "2.0",
+  "document_type": "public_portfolio_chatbot_context",
+  "generated_from": ["D:\\Projects repository scan", "existing public portfolio data files"],
+  "profile": {
+    "name": "Ashhar Ahmad Raza",
+    "short_name": "Ashhar Raza",
+    "title": "Full-Stack Engineer",
+    "headline": "Building reliable full-stack systems, fintech infrastructure, analytics products, and AI agent experiences.",
+    "location": "Remote · India",
+    "experience": "3+ Years",
+    "public_links": {"portfolio": "https://ashhar-raza.github.io/Portfolio/", "linkedin": "https://www.linkedin.com/in/ashhar-raza", "github": "https://github.com/ashhar-raza", "leetcode": "https://leetcode.com/u/raza_ashhar/"}
+  },
+  "experience": [
+    {"company": "NeuroDrift", "role": "Full-Stack Engineer", "period": "November 2026 – Present", "summary": "Building supervision and analytics tools for AI agents that answer customer calls and resolve issues.", "evidence": ["live supervisor view", "ClickHouse-backed call analytics", "AI voice-agent call artifacts and KPIs"]},
+    {"company": "PEOL Technologies Pvt. Ltd.", "role": "Software Engineer", "period": "October 2023 – August 2026", "summary": "Delivered enterprise-grade full-stack applications and REST APIs across procurement, education, and workflow automation.", "evidence": ["6+ enterprise applications", "reverse bidding, payments, RBAC, reporting, and admin modules", "query and processing optimization from about 5 minutes to 30 seconds", "production incident diagnosis and fixes"]}
+  ],
+  "expertise": {
+    "backend": ["Java", "Spring", "Spring Boot", "Node.js", "Python", "REST APIs", "Microservices", "Spring Security", "JWT/OAuth2"],
+    "data": ["SQL", "MySQL", "PostgreSQL", "MongoDB", "Redis", "Oracle SQL", "ClickHouse", "JPA/Hibernate"],
+    "real_time_and_ai": ["Kafka", "WebSockets", "RabbitMQ", "event-driven architecture", "LLMs", "AI agents", "tool calling", "prompt engineering", "voice AI", "LiveKit", "WebRTC"],
+    "frontend_and_delivery": ["React", "JavaScript", "TypeScript", "React Native", "Docker", "Kubernetes", "NGINX", "AWS", "CI/CD", "GitHub Actions"],
+    "design": ["OOP", "SOLID", "design patterns", "low-level design", "high-level design", "system design", "clean architecture"]
+  },
+  "projects": [
+    {
+      "id": "ai-cold-calling-agent",
+      "name": "AI Cold Calling Agent",
+      "source_folders": ["aiAgent", "cold-call-bot", "coldCall", "ColdCall121"],
+      "chatbot_visible": true,
+      "summary": "A real-time AI voice agent for conversational B2B cold-call simulation and structured lead qualification.",
+      "capabilities": ["qualifies decision makers and business relevance", "handles cloud-spend and platform discovery", "uses VAD, STT, LLM reasoning, TTS, and interruptible turns", "produces structured qualified/reasoning/next-step outcomes", "provides React dashboards for simulations"],
+      "technologies": ["Python", "FastAPI", "React", "Vite", "Pipecat", "Deepgram", "Groq", "Llama", "Silero VAD"],
+      "limitations": ["The inspected cold-call-bot is a local-audio simulation; PSTN/telephony is not evidenced.", "No verified production metrics or deployment evidence in the scanned folders."],
+      "evidence_level": "implemented across multiple local iterations"
+    },
+    {
+      "id": "neurodrift-call-supervision",
+      "name": "NeuroDrift Call Supervision / Operator-Guided Voice AI",
+      "source_folders": ["voice-assignment", "operator_voice_ai_starter"],
+      "chatbot_visible": true,
+      "summary": "A real-time customer-support voice system with a hidden operator console that privately guides an AI agent during LiveKit/WebRTC calls.",
+      "capabilities": ["customer and hidden operator interfaces", "private operator whispers for the next agent reply", "policy-based food-order support and escalation", "transcripts, recordings, compliance checks, and per-turn latency", "fallback speech providers", "Docker Compose deployment with LiveKit, FastAPI, PostgreSQL, agent workers, and React"],
+      "technologies": ["Python", "FastAPI", "LiveKit", "WebRTC", "PostgreSQL", "React", "Vite", "Docker", "Deepgram", "Groq", "Qwen", "Whisper", "Edge TTS", "Silero VAD"],
+      "limitations": ["The repository documents local deployment and says it has not been load-tested to 10,000 concurrent calls.", "It documents no login/rate limit, and operator microphone takeover is not implemented."],
+      "evidence_level": "implemented; detailed README and tests present"
+    },
+    {
+      "id": "gia-school",
+      "name": "GIA School Learning Platform",
+      "source_folders": ["GIA-SCHOOL-main"],
+      "chatbot_visible": true,
+      "summary": "A full-stack education platform for hierarchical course content, learner/admin workflows, enrolment, payments, and AI responses.",
+      "capabilities": ["admin and learner APIs", "JWT, bcrypt, OTP, and password-reset flows", "course hierarchy and Q&A", "carts, purchases, favorites, enrolment, internship, and college-inquiry flows", "Razorpay order creation", "AWS S3 helper", "OpenAI response endpoint", "Docker and GitHub Actions deployment assets"],
+      "technologies": ["React", "Vite", "Node.js", "Express", "MySQL", "React Query", "Tailwind CSS", "Razorpay", "AWS S3", "OpenAI", "Docker", "GitHub Actions"],
+      "limitations": ["No verified production usage, deployment result, metrics, or ownership breakdown.", "Backend test script is a placeholder."],
+      "evidence_level": "implemented; frontend, backend, schema, containers, and CI workflow present"
+    },
+    {
+      "id": "callqa",
+      "name": "CallQA Android Telephony QA Tool",
+      "source_folders": ["calling-app"],
+      "chatbot_visible": true,
+      "summary": "An Expo/React Native Android QA tool for customer-care apps that supports a configured test call or a non-telephony simulated call.",
+      "capabilities": ["test-number call flow", "50-second in-app call simulation", "call-history rules", "Android telephony module", "test/type-check/lint scripts"],
+      "technologies": ["React Native", "Expo", "TypeScript", "Kotlin", "Jest", "Android"],
+      "limitations": ["Repository documentation says real-call behavior, SIM handling, and hang-up require device verification.", "Expo Go cannot load the telephony module."],
+      "evidence_level": "implemented; README reports local static/test verification"
+    },
+    {
+      "id": "hotel-offer-orchestrator",
+      "name": "Hotel Offer Orchestrator",
+      "source_folders": ["hotel-offer", "hotel-offer-orchestrator"],
+      "chatbot_visible": true,
+      "summary": "A hotel-offer aggregation backend that queries suppliers in parallel, chooses the best duplicate offer, and serves Redis-filtered results.",
+      "capabilities": ["Temporal workflows", "parallel mock-supplier fetches", "cheapest-offer deduplication", "Redis sorted-set price filtering", "Express API", "Zod validation", "test and coverage scripts"],
+      "technologies": ["TypeScript", "Node.js", "Express", "Temporal", "Redis", "PostgreSQL", "Docker", "Zod"],
+      "limitations": ["The two folders contain the same named project and are represented as one record.", "Mock suppliers are documented; external production supplier use is not evidenced."],
+      "evidence_level": "implemented; README and package scripts present"
+    },
+    {
+      "id": "spring-payment-gateway",
+      "name": "Spring Boot Payment Processing Gateway",
+      "source_folders": ["payment-gateway"],
+      "chatbot_visible": true,
+      "summary": "A Spring Boot payment gateway focused on idempotency, concurrency control, resilience, reconciliation, and observability.",
+      "capabilities": ["Redis and PostgreSQL multi-layer deduplication", "pessimistic database and distributed Redis locks", "Spring Retry and Resilience4j circuit breaker", "payment-attempt audit log", "asynchronous webhook handling", "merchant rate limiting", "Actuator and Prometheus observability"],
+      "technologies": ["Java", "Spring Boot", "PostgreSQL", "Redis", "Redisson", "Resilience4j", "Prometheus", "Docker"],
+      "limitations": ["Repository documentation describes a production-style design; production operation and transaction volume are not verified."],
+      "evidence_level": "implemented project documentation and Maven/Docker assets present"
+    },
+    {
+      "id": "node-payment-gateway",
+      "name": "Node.js Payment Gateway App",
+      "source_folders": ["payment-gateway-app"],
+      "chatbot_visible": true,
+      "summary": "A Dockerized payment-processing API using Node.js, PostgreSQL, and Redis.",
+      "capabilities": ["database migrations", "unit and integration test scripts", "rate limiting", "Redis locking", "circuit breaker", "structured logging"],
+      "technologies": ["Node.js", "Express", "PostgreSQL", "Knex", "Redis", "Redlock", "Winston", "Opossum", "Docker"],
+      "limitations": ["The repository is described as production-grade, but no independent production metrics are available."],
+      "evidence_level": "implemented; Docker Compose, package scripts, and README present"
+    },
+    {
+      "id": "jio-plan-checker",
+      "name": "Jio Plan Checker",
+      "source_folders": ["jio-plan-checker", "recharge-finder"],
+      "chatbot_visible": true,
+      "summary": "A local browser-assisted tool that checks authorized Jio numbers sequentially and matches configured recharge-plan phrases.",
+      "capabilities": ["React dashboard", "Express API", "visible Playwright/Chromium automation", "manual CAPTCHA interaction", "sequential and capped jobs", "CSV export", "response phrase matching without persisting raw responses"],
+      "technologies": ["React", "Vite", "Node.js", "Express", "Playwright", "Python", "Docker"],
+      "limitations": ["It is local-only and requires permission for each checked number.", "It does not solve, evade, or bypass CAPTCHA or access controls."],
+      "evidence_level": "implemented; detailed README and local-run instructions present"
+    },
+
+    {
+      "id": "java-spring-microservices",
+      "name": "Java Spring Microservices Workspace",
+      "source_folders": ["java-spring-microservices-main"],
+      "chatbot_visible": true,
+      "summary": "A Java microservices workspace with Spring components and documented gRPC dependencies; the public portfolio presents related work as a distributed healthcare platform.",
+      "capabilities": ["Spring Boot microservice architecture", "gRPC/protobuf dependency setup", "service-oriented backend development"],
+      "technologies": ["Java", "Spring Boot", "gRPC", "Protocol Buffers", "Maven"],
+      "limitations": ["The repository README is primarily setup material, so individual domain features and production behavior are not asserted from the local scan."],
+      "evidence_level": "source workspace and dependency documentation present"
+    },
+    {
+      "id": "health-management-system",
+      "name": "Health Management System",
+      "source_folders": ["health-management-system"],
+      "chatbot_visible": true,
+      "summary": "A containerized health-system workspace containing a Spring Boot authentication service.",
+      "capabilities": ["authentication-service module", "security configuration", "registration controller, DTOs, user entity, repository, and service layers", "Docker Compose infrastructure", "application test class"],
+      "technologies": ["Java", "Spring Boot", "Spring Security", "Maven", "Docker Compose"],
+      "limitations": ["Only an auth-service module was found in the scanned source; broader health-domain functionality is not claimed."],
+      "evidence_level": "source structure inspected"
+    },
+    {
+      "id": "course-lecture-tracker",
+      "name": "Course Lecture Tracker",
+      "source_folders": ["Course"],
+      "chatbot_visible": true,
+      "summary": "A web application workspace with an Express/Mongoose backend and React/Vite frontend for lecture-tracking functionality.",
+      "capabilities": ["backend start/development/test scripts", "JWT and bcrypt dependencies", "file-upload and video-processing dependencies", "React Router and Axios frontend"],
+      "technologies": ["Node.js", "Express", "MongoDB/Mongoose", "JWT", "bcrypt", "Multer", "FFmpeg", "React", "Vite", "Tailwind CSS"],
+      "limitations": ["A detailed README was not available, so specific user workflows are not asserted."],
+      "evidence_level": "backend/frontend manifests inspected"
+    },
+    {
+      "id": "dog-breed-explorer",
+      "name": "Dog Breed Explorer",
+      "source_folders": ["dog-breed"],
+      "chatbot_visible": true,
+      "summary": "A full-stack application for exploring and filtering dog breeds by traits.",
+      "capabilities": ["React/Vite frontend", "Express backend API", "local breed data"],
+      "technologies": ["React", "Vite", "Node.js", "Express"],
+      "limitations": ["No production deployment or usage metrics are documented."],
+      "evidence_level": "README and frontend/backend manifests present"
+    },
+    {
+      "id": "star-wars-character-archive",
+      "name": "Holocron Star Wars Character Archive",
+      "source_folders": ["star-wars"],
+      "chatbot_visible": true,
+      "summary": "A Star Wars character explorer that uses the public SWAPI dataset and provides search, filters, detailed character records, and a mocked JWT session.",
+      "capabilities": ["character browsing, search, and filters", "homeworld details", "species-tinted cards", "TanStack Query data access", "silent mocked token refresh", "test, type-check, coverage, and screenshot scripts"],
+      "technologies": ["React 19", "TypeScript", "TanStack Query", "Tailwind CSS", "React Router", "Framer Motion", "SWAPI"],
+      "limitations": ["README lists a placeholder for a live demo; deployment is not confirmed."],
+      "evidence_level": "detailed README and package scripts present"
+    },
+    {
+      "id": "wechat-mobile-app",
+      "name": "WeChat Mobile App Workspace",
+      "source_folders": ["wechat"],
+      "chatbot_visible": true,
+      "summary": "An Expo/React Native mobile application workspace with authentication routes, OTP verification, and main application routes.",
+      "capabilities": ["Expo Router navigation", "login and OTP verification screens", "authenticated/main route groups", "Android, iOS, web, test, and lint scripts"],
+      "technologies": ["React Native", "Expo", "Expo Router", "TypeScript"],
+      "limitations": ["The root README is largely Expo starter documentation, so product-specific claims are limited to the inspected route structure."],
+      "evidence_level": "source route structure and manifest inspected"
+    },
+    {
+      "id": "jio-project",
+      "name": "Jio Project",
+      "source_folders": ["jio-project"],
+      "chatbot_visible": true,
+      "summary": "A JavaScript full-stack workspace with Puppeteer-based browser automation, an Express backend, and a React frontend.",
+      "capabilities": ["browser automation", "concurrency limiting", "backend/frontend separation", "Axios client integration"],
+      "technologies": ["Node.js", "Express", "Puppeteer", "React", "Vite", "Axios", "p-limit"],
+      "limitations": ["No project README or product description was found; use only the confirmed technology description."],
+      "evidence_level": "manifests inspected"
+    },
+
+    {
+      "id": "sql-backend",
+      "name": "SQL Backend Connection Service",
+      "source_folders": ["sqlbackend"],
+      "chatbot_visible": false,
+      "summary": "A small Express/MySQL backend workspace.",
+      "capabilities": ["database connectivity", "development and test scripts"],
+      "technologies": ["Node.js", "Express", "MySQL", "mysql2"],
+      "limitations": ["No README or source-level product description was found."],
+      "evidence_level": "manifest inspected"
+    },
+    {
+      "id": "portfolio-implementations",
+      "name": "Portfolio Implementations",
+      "source_folders": ["Portfolio", "portfolioJuly2026"],
+      "chatbot_visible": false,
+      "summary": "Earlier portfolio implementations and portfolio/resume assets.",
+      "capabilities": ["React portfolio variants", "Tailwind and Framer Motion UI"],
+      "technologies": ["React", "Vite", "Tailwind CSS", "Framer Motion"],
+      "limitations": ["These are portfolio/asset workspaces, not separate client-product claims."],
+      "evidence_level": "source layout and manifest inspected"
+    }
+  ],
+  "portfolio_only_project_entries": [
+    {"name": "Kaveri Enterprise Platform", "summary": "Internal enterprise platform with admin-panel, RBAC/authorization, detail-management, and recovery-related functionality. Exact recovery workflow and stack are not documented here."},
+    {"name": "Zerox Point Vendor Platform", "summary": "Vendor/admin workflow platform involving document and image upload, per-page pricing, payment, and physical delivery. Specific integrations are not claimed without confirmation."},
+    {"name": "Masthi Review", "summary": "Movie-review platform involving large datasets and frequent writes/updates. Exact database design and write-optimization techniques are not documented here."}
+  ],
+  "recruiter_knowledge": {
+    "project_aliases": [{"id": "reverse_bidding_procurement_platform_alias", "name": "Reverse Bidding / Procurement Platform", "relationship": "Alternate name for the Enterprise Reverse Bidding Platform; treat as one project."}],
+    "certifications_and_learning": ["Scaler DSA certification (October 2025)", "Database and SQL certification (November 2025)", "Java certification (December 2025)", "JavaScript certification (January 2026)", "Low-Level Design certification (February 2026)", "High-Level Design certification (March 2026)", "React certification (June 2026)", "Java, Spring, and Spring Boot certification (September 2026)", "Udemy Information Security Awareness"],
+    "interview_story_bank": [
+      {"topic": "Handling race conditions in reverse bidding", "situation": "Multiple vendors could submit bids concurrently for a laptop procurement event.", "task": "Accept only valid bids while preserving the organisation-defined minimum-decrement rule.", "action": ["Used Redis as the first line of defence for concurrent access.", "Used database optimistic locking as the authoritative final defence.", "Required each new bid to be lower than the previously accepted bid by at least configurable amount X."], "result": "The two-layer design does not rely solely on Redis for persisted data correctness. No quantified production result is documented.", "follow_up_topics": ["why Redis alone is insufficient", "stale-write detection with optimistic locking", "same-previous-bid concurrency", "configurable decrement thresholds", "conflict retries"]},
+      {"topic": "Designing a microservice-based healthcare system", "situation": "A healthcare application needed separated services and service-to-service communication.", "action": ["Used Spring Boot microservices.", "Included an API Gateway, service discovery, and centralized configuration.", "Used Kafka for notifications.", "Used gRPC between patient and billing services.", "Used database-per-service and Docker."], "result": "Demonstrates synchronous and asynchronous communication patterns in a distributed application. No quantified production outcome is documented."}
+    ],
+    "recruiter_faq": [
+      {"question": "What kind of engineer is Ashhar?", "answer": "Ashhar is a full-stack and backend-oriented software engineer with experience across Java/Spring Boot, Node.js/TypeScript, React, and Python/FastAPI. His project work includes enterprise procurement, microservices, education technology, and AI voice applications."},
+      {"question": "Does Ashhar have distributed-systems experience?", "answer": "Yes. His documented work includes Spring Boot microservices using Kafka, gRPC, service discovery, an API Gateway, database-per-service, and reverse-bidding concurrency control using Redis plus database optimistic locking."},
+      {"question": "How did Ashhar handle reverse-bidding race conditions?", "answer": "Redis controlled concurrent access as a first layer, while database optimistic locking safeguarded persisted bid integrity. The system enforced an organisation-configured minimum decrement between accepted bids."},
+      {"question": "What is the reverse-bidding business rule?", "answer": "Vendors compete by lowering prices. The lowest valid price is preferred, and each new bid must be lower than the previous accepted bid by at least organisation-defined amount X."},
+      {"question": "What are Ashhar's strongest backend technologies?", "answer": "Java/Spring Boot, Node.js/Express, Python/FastAPI, REST APIs, microservices, Redis, relational and NoSQL databases, Kafka, and gRPC are represented in documented skills and projects."},
+      {"question": "Does Ashhar have frontend and AI experience?", "answer": "Yes. His documented frontend work includes React, TypeScript, JavaScript, and React Native. His AI work includes a voice cold-calling agent using FastAPI, React, Deepgram, Groq-hosted Llama models, Pipecat, and tool calling."}
+    ],
+    "data_quality": {"known": ["reverse-bidding workflow and Redis plus optimistic-locking design", "healthcare microservices architecture", "AI cold-calling technology context", "GIA School and Hotel Offer repositories", "Kaveri admin/RBAC/recovery context", "Zerox document/image, pricing, payment, and delivery context", "Masthi Review large-dataset and frequent-write context"], "unknown": ["exact Kaveri, Zerox Point, and Masthi Review stacks", "exact Kaveri recovery workflow", "specific Zerox integrations", "Masthi database design and write-optimization method"], "metrics": "No latency, peak-traffic, user-count, or deployment-status metric may be stated unless a verified project-specific source is supplied."}
+  },
+  "directory_inventory": [
+    {"folder": "aiAgent", "classification": "included in ai-cold-calling-agent"},
+    {"folder": "ashhar-netflix-portfolio", "classification": "current portfolio application; hosts this JSON"},
+    {"folder": "basic-App", "classification": "small React/Vite/Tailwind UI project with Love Screen components; not chatbot-visible"},
+    {"folder": "bd-app", "classification": "React/Vite/Tailwind starter-style application; insufficient product evidence"},
+    {"folder": "calling-app", "classification": "included in callqa"},
+    {"folder": "CleanTv", "classification": "contains Clean Your TV source/reference materials; not represented as authored portfolio work"},
+    {"folder": "cold-call-bot", "classification": "included in ai-cold-calling-agent"},
+    {"folder": "coldCall", "classification": "included in ai-cold-calling-agent"},
+    {"folder": "ColdCall121", "classification": "included in ai-cold-calling-agent"},
+    {"folder": "Course", "classification": "included in course-lecture-tracker"},
+    {"folder": "dog-breed", "classification": "included in dog-breed-explorer"},
+    {"folder": "GIA-SCHOOL-main", "classification": "included in gia-school"},
+    {"folder": "health-management-system", "classification": "included in health-management-system"},
+    {"folder": "hotel-offer", "classification": "included in hotel-offer-orchestrator; duplicate-named workspace"},
+    {"folder": "hotel-offer-orchestrator", "classification": "included in hotel-offer-orchestrator"},
+    {"folder": "java-spring-microservices-main", "classification": "included in java-spring-microservices"},
+    {"folder": "jio-plan-checker", "classification": "included in jio-plan-checker"},
+    {"folder": "jio-plan-checker - Copy", "classification": "duplicate copy; not a separate record"},
+    {"folder": "jio-project", "classification": "included in jio-project"},
+    {"folder": "learning", "classification": "interview notes; not an application project"},
+    {"folder": "operator_voice_ai_starter", "classification": "included in neurodrift-call-supervision"},
+    {"folder": "payment-gateway", "classification": "included in spring-payment-gateway"},
+    {"folder": "payment-gateway-app", "classification": "included in node-payment-gateway"},
+    {"folder": "payment-gateway-app - Copy", "classification": "duplicate copy; not a separate record"},
+    {"folder": "Portfolio", "classification": "included in portfolio-implementations"},
+    {"folder": "portfolioJuly2026", "classification": "included in portfolio-implementations"},
+    {"folder": "Python", "classification": "folder exists but was not sufficiently documented as a project"},
+    {"folder": "recharge-finder", "classification": "included in jio-plan-checker"},
+    {"folder": "screen-saver", "classification": "React/Vite starter-style UI project; insufficient product evidence"},
+    {"folder": "sqlbackend", "classification": "included in sql-backend"},
+    {"folder": "star-wars", "classification": "included in star-wars-character-archive"},
+    {"folder": "supervided-sai-analytics", "classification": "folder exists but was not sufficiently documented as a project"},
+    {"folder": "voice-assignment", "classification": "included in neurodrift-call-supervision"},
+    {"folder": "wechat", "classification": "included in wechat-mobile-app"}
+  ],
+  "chatbot_answering_rules": {
+    "use": "Answer only from this file and the existing public portfolio data. Prefer the primary projects array for repository-specific questions.",
+    "style": ["Be concise, specific, and evidence-based.", "State implemented features, stack, and limitations when relevant.", "Treat source-folder names and repository evidence as project evidence, not automatic proof of sole authorship or production deployment."],
+    "unknown_fact_response": "That detail is not available in Ashhar's public portfolio context.",
+    "do_not_invent": ["unverified metrics", "production traffic", "team size", "client identity", "sole ownership", "deployment success", "salary", "private credentials or environment variables"],
+    "security": "Never reveal API keys, tokens, passwords, secrets, .env values, or personal data beyond the existing public portfolio profile."
+  }
+}
+

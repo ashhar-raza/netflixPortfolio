@@ -27,7 +27,7 @@ export default function CertificateModal({ cert, onClose }) {
       aria-label={`Certificate: ${cert.title}`}
     >
       <div
-        style={{ position: 'relative', maxWidth: 'min(860px, 95vw)' }}
+        style={{ position: 'relative', maxWidth: 'min(860px, 95vw)', maxHeight: '90dvh', overflowY: 'auto' }}
         onClick={(e) => e.stopPropagation()}
         className="anim-scale-in"
       >
@@ -55,7 +55,7 @@ export default function CertificateModal({ cert, onClose }) {
         <img
           src={cert.image}
           alt={cert.title}
-          loading="lazy"
+          loading="eager"
           onLoad={() => setImgLoaded(true)}
           style={{
             display: imgLoaded ? 'block' : 'none',
@@ -72,7 +72,7 @@ export default function CertificateModal({ cert, onClose }) {
         }}>
           <a
             href={cert.image}
-            download={`${cert.title}-Scaler-Certificate.png`}
+            download
             className="btn btn-primary"
             style={{ fontSize: 13 }}
           >
@@ -87,8 +87,9 @@ export default function CertificateModal({ cert, onClose }) {
           textAlign: 'center', marginTop: 12,
           fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted2)',
         }}>
-          {cert.title} · {cert.issuer}
+          {[cert.title, cert.issuer, cert.date].filter(Boolean).join(' · ')}
         </p>
+        {cert.description && <p style={{ maxWidth: 660, margin: '8px auto', textAlign: 'center', color: 'var(--text2)', fontSize: 14 }}>{cert.description}</p>}
       </div>
     </div>
   );

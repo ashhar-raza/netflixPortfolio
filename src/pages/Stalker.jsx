@@ -11,8 +11,9 @@ const TIMELINE_EVENTS = [
   { year: '2023', label: 'Graduated B.E.', detail: '8.0 CGPA · No backlogs · Distinction', type: 'milestone' },
   { year: '2024', label: 'Enterprise Applications', detail: '6+ production apps delivered', type: 'work' },
   { year: '2025', label: 'Started Scaler', detail: 'DSA, LLD, HLD, System Design, Kafka, AWS...', type: 'education' },
-  { year: '2026', label: 'Joined Finvu', detail: 'Software Engineer · August 2026 · Pune, India · Fintech / AA', type: 'work' },
-  { year: '2026', label: 'Account Aggregator APIs', detail: 'Production-grade AA ecosystem, RBAC, WebSocket APIs', type: 'skill' },
+  { year: '2026', label: 'Joined NeuroDrift', detail: 'Remote Full-Stack Engineer · AI call supervision and analytics', type: 'work' },
+  { year: '2026', label: 'Voice AI Supervision', detail: 'Live operator guidance, call artifacts, and performance analytics', type: 'project' },
+  { year: '2026', label: 'Distributed Systems', detail: 'Applied concurrency control, event-driven architecture, and service design', type: 'skill' },
 ];
 
 const TYPE_COLORS = {
@@ -122,7 +123,7 @@ export default function Stalker() {
 
         {/* ── CERTIFICATIONS ── */}
         <section style={{ padding: '20px 0 40px' }}>
-          <CertificatesRow title="CERTIFICATIONS (all 8 of them)" />
+          <CertificatesRow />
         </section>
 
         {/* ── PLACES TO FIND ME ── */}

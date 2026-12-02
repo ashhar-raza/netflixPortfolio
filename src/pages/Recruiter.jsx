@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import StatsGrid from '../components/StatsGrid';
 import NetflixRow from '../components/NetflixRow';
@@ -14,11 +13,8 @@ import { featuredProjects, moreEpisodes } from '../data/projects';
 const CORE_SKILLS = ['Java', 'Spring Boot', 'Microservices', 'Node.js', 'React', 'Kafka', 'AWS', 'AI/LLM', 'RAG'];
 
 export default function Recruiter() {
-  const navigate = useNavigate();
   useEffect(() => { localStorage.setItem('selectedProfile', 'recruiter'); }, []);
 
-  const finvu = experience[0];  // Current company — always first
-  const peol  = experience[1];  // Previous company
   const vtu   = education.find((e) => e.id === 'vtu');
 
   return (
@@ -30,17 +26,16 @@ export default function Recruiter() {
         <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 60% 50% at 30% 60%, rgba(37,99,235,0.06) 0%, transparent 70%)', pointerEvents: 'none' }} />
         <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '40%', background: 'linear-gradient(0deg, #080808 0%, transparent 100%)', pointerEvents: 'none' }} />
         <div style={{ position: 'relative', zIndex: 1, maxWidth: 720 }}>
-          <div className="hero__eyebrow anim-fade-up">SOFTWARE ENGINEER · PUNE, INDIA</div>
+          <div className="hero__eyebrow anim-fade-up">NEURODRIFT · REMOTE</div>
           <h1 className="hero__name anim-fade-up anim-delay-1">
             Ashhar<br />
             <span style={{ color: 'var(--muted)', fontWeight: 300 }}>Raza</span>
           </h1>
           <div className="hero__title anim-fade-up anim-delay-2">
-            Software Engineer · Backend | Java | Spring Boot | Microservices
+            {personalInfo.title} · Voice AI and call analytics
           </div>
           <p className="hero__desc anim-fade-up anim-delay-3">
-            Building scalable backend &amp; full-stack systems with Java, Spring Boot, Node.js, and modern cloud infrastructure.
-            3+ years shipping production applications across fintech and enterprise domains.
+            I build tools that let supervisors listen to AI support calls, guide AI agents when needed, and review call performance. My work spans enterprise workflows, distributed systems, and AI-powered applications.
           </p>
           <div className="hero__stats anim-fade-up anim-delay-4">
             {stats.slice(0, 4).map((s) => (
@@ -104,63 +99,35 @@ export default function Recruiter() {
         <section id="experience" style={{ padding: '20px 0 40px' }}>
           <div className="netflix-row__title">EXPERIENCE</div>
 
-          {/* Current Role — Finvu */}
-          <div className="card" style={{ padding: '24px 28px', marginBottom: 12 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, marginBottom: 16 }}>
-              <div>
-                <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--accent)', letterSpacing: 2, marginBottom: 8 }}>
-                  {finvu.start.toUpperCase()} — PRESENT
+          {experience.map((job) => (
+            <div key={job.company} className="card" style={{ padding: '24px 28px', marginBottom: 12 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, marginBottom: 16 }}>
+                <div>
+                  <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--accent)', letterSpacing: 2, marginBottom: 8 }}>
+                    {job.start.toUpperCase()} — {job.end.toUpperCase()}
+                  </div>
+                  <h3 style={{ fontSize: 'clamp(18px, 2.5vw, 24px)', fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{job.role}</h3>
+                  <p style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>
+                    {job.company} · {job.location}
+                  </p>
                 </div>
-                <h3 style={{ fontSize: 'clamp(18px, 2.5vw, 24px)', fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{finvu.role}</h3>
-                <p style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>
-                  {finvu.company} · {finvu.location}
-                </p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignSelf: 'flex-start' }}>
+                  {job.technologies.slice(0, 6).map((t) => (
+                    <span key={t} className="skill-chip" style={{ fontSize: 11 }}>{t}</span>
+                  ))}
+                </div>
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignSelf: 'flex-start' }}>
-                {finvu.technologies.slice(0, 6).map((t) => (
-                  <span key={t} className="skill-chip" style={{ fontSize: 11 }}>{t}</span>
+              <div style={{ height: 1, background: 'var(--border)', margin: '16px 0' }} />
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: 8 }}>
+                {job.achievements.map((a, i) => (
+                  <div key={i} style={{ display: 'flex', gap: 10, padding: '8px 12px', background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: 6 }}>
+                    <span style={{ color: 'var(--green)', flexShrink: 0 }}>→</span>
+                    <span style={{ fontSize: 13, color: 'var(--text2)', lineHeight: 1.6 }}>{a}</span>
+                  </div>
                 ))}
               </div>
             </div>
-            <div style={{ height: 1, background: 'var(--border)', margin: '16px 0' }} />
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 8 }}>
-              {finvu.achievements.map((a, i) => (
-                <div key={i} style={{ display: 'flex', gap: 10, padding: '8px 12px', background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: 6 }}>
-                  <span style={{ color: 'var(--green)', flexShrink: 0 }}>→</span>
-                  <span style={{ fontSize: 13, color: 'var(--text2)', lineHeight: 1.6 }}>{a}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Previous Role — PEOL */}
-          <div className="card" style={{ padding: '24px 28px', marginBottom: 12 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, marginBottom: 16 }}>
-              <div>
-                <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted2)', letterSpacing: 2, marginBottom: 8 }}>
-                  {peol.start.toUpperCase()} — {peol.end.toUpperCase()}
-                </div>
-                <h3 style={{ fontSize: 'clamp(18px, 2.5vw, 24px)', fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{peol.role}</h3>
-                <p style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>
-                  {peol.company} · {peol.location}
-                </p>
-              </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignSelf: 'flex-start' }}>
-                {peol.technologies.slice(0, 6).map((t) => (
-                  <span key={t} className="skill-chip" style={{ fontSize: 11 }}>{t}</span>
-                ))}
-              </div>
-            </div>
-            <div style={{ height: 1, background: 'var(--border)', margin: '16px 0' }} />
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 8 }}>
-              {peol.achievements.map((a, i) => (
-                <div key={i} style={{ display: 'flex', gap: 10, padding: '8px 12px', background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: 6 }}>
-                  <span style={{ color: 'var(--muted2)', flexShrink: 0 }}>→</span>
-                  <span style={{ fontSize: 13, color: 'var(--text2)', lineHeight: 1.6 }}>{a}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+          ))}
         </section>
 
         {/* ── EDUCATION ── */}
@@ -203,7 +170,7 @@ export default function Recruiter() {
 
         {/* ── CERTIFICATIONS ── */}
         <section id="certifications" style={{ padding: '20px 0 40px', minWidth: 0, overflowX: 'auto' }}>
-          <CertificatesRow title="SCALER CERTIFICATIONS" />
+          <CertificatesRow />
         </section>
 
         {/* ── CONTACT ── */}

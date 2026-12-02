@@ -131,7 +131,7 @@ export default function ProfileSelection() {
           fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted2)',
           letterSpacing: 1.5,
         }}>
-          PUNE, INDIA · {personalInfo.title}
+          {personalInfo.location.toUpperCase()} · {personalInfo.title}
         </p>
       </div>
     </div>

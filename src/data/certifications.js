@@ -1,8 +1,25 @@
 export const certifications = [
   {
+    id: "mern",
+    title: "MERN Skill Mastery Certification",
+    issuer: "Scaler · NSDC",
+    date: "November 2026",
+    image: "/certificates/mern.png",
+    description: "Passed Scaler’s MERN skill mastery assessment. The stack connects a React user interface to an Express API running on Node.js, with MongoDB storing the application’s data.",
+  },
+  {
+    id: "security",
+    title: "Information Security Awareness Training for Employees",
+    issuer: "Udemy",
+    date: "September 1, 2026",
+    image: "/certificates/Security.jpg",
+    description: "Completed two hours of workplace information security awareness training taught by RPATech – Automating Intelligence and Aahana Singh.",
+  },
+  {
     id: "springboot",
     title: "Backend (Java Spring/Spring Boot) Skill Mastery Certification",
     issuer: "Scaler",
+    date: "September 2026",
     image: "/certificates/springboot.png",
     description:
       "Successfully completed Scaler's Backend (Java Spring/Spring Boot) Skill Mastery Certification. Gained hands-on expertise in Java, Spring Framework, Spring Boot, REST API development, backend architecture, dependency injection, database integration, JPA/Hibernate, exception handling, and building scalable backend applications following modern software development best practices.",
@@ -11,6 +28,7 @@ export const certifications = [
     id: "react",
     title: "Frontend (React) Skill Mastery Certification",
     issuer: "Scaler",
+    date: "June 2026",
     image: "/certificates/react.png",
     description:
       "Successfully completed Scaler's Frontend (React) Skill Mastery Certification. Gained hands-on expertise in React, component architecture, hooks, state management, and building modern frontend applications.",
@@ -19,36 +37,42 @@ export const certifications = [
     id: "dsa",
     title: "Data Structures & Algorithms",
     issuer: "Scaler · NSDC",
+    date: "October 2025",
     image: "/certificates/dsa.png",
   },
   {
     id: "java",
     title: "Java",
     issuer: "Scaler · NSDC",
+    date: "December 2025",
     image: "/certificates/java.png",
   },
   {
     id: "sql",
     title: "Databases & SQL",
     issuer: "Scaler · NSDC",
+    date: "November 2025",
     image: "/certificates/sql.png",
   },
   {
     id: "lld",
     title: "Low Level Design",
     issuer: "Scaler · NSDC",
+    date: "February 2026",
     image: "/certificates/lld.png",
   },
   {
     id: "hld",
     title: "High Level Design",
     issuer: "Scaler · NSDC",
+    date: "March 2026",
     image: "/certificates/hld.png",
   },
   {
     id: "javascript",
     title: "JavaScript",
     issuer: "Scaler · NSDC",
+    date: "January 2026",
     image: "/certificates/javascript.png",
   },
 ];
